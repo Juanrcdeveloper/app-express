@@ -158,7 +158,7 @@ const products=
 }, {
   "id": 27,
   "name": "Cranberry Orange Juice",
-  "price": "$59.23M",
+  "price": "$59.23M", 
   "category": "Food - Beverages",
   "stock": 36
 }, {
