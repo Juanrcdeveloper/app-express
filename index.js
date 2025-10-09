@@ -5,6 +5,7 @@ const app = express();
 const PORT = process.env.PORT;
 // endpoints
 // http://localhost:3000/
+
 app.use(express.json());
 
 
@@ -54,6 +55,19 @@ app.get("/products/:id", (req,res) => {
 
 
      });
+});
+//create product  http://localhost:3000/products
+
+app.post('/products', (req, res) => {
+    const { name, price, category, stock, image } = req.body;
+    const product = { id: (products.length + 1), name, price, category, stock};
+    products.push(product);
+    res.json({
+        message: 'Producto creado',
+        timestamp: new Date().toISOString(),
+        status: 'succes',
+        product: product
+    });
 });
  
 app.listen(PORT, () => {
